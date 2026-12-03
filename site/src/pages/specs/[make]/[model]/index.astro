@@ -2,7 +2,8 @@
 import Page from '../../../../layouts/Page.astro';
 import { vehicles, liveVehicles, liveIssues, vehicleUrl, issueUrl, shownTireRows, hasVal, liveHubs, sources, SITE } from '../../../../lib/gate.mjs';
 import { fitTitle, usOnly } from '../../../../lib/title.mjs';
-import { parseOilCapacity, shortOilLabel } from '../../../../lib/oil.mjs';
+import { parseOilCapacity, shortOilLabel, isHybridOilLabel } from '../../../../lib/oil.mjs';
+import { wheelSpecs } from '../../../../lib/wheels.mjs';
 import { AUTHOR } from '../../../../lib/site.mjs';
 // Model hub (/specs/toyota/rav4/): one row per model year. Rows come from every data
 // file for the model; a year cell links only when that year page is live, so an
@@ -41,6 +42,22 @@ const sizes = v => v ? [...new Set(shownTireRows(v).map(t => sizeOf(t.tireSize))
 const psiOf = v => { const p = v ? shownTireRows(v).flatMap(t => [t.frontPsi, t.rearPsi]).filter(Boolean) : []; return p.length ? (Math.min(...p) === Math.max(...p) ? String(Math.min(...p)) : `${Math.min(...p)}–${Math.max(...p)}`) : ''; };
 const viscOf = v => (v && hasVal(v.specs?.oilViscosity) && v.specs.oilViscosity.sourceGrade === 'A') ? usOnly(v.specs.oilViscosity.value) : '';
 const rng = a => a.length ? (Math.min(...a) === Math.max(...a) ? String(Math.min(...a)) : `${Math.min(...a)}–${Math.max(...a)}`) : '';
+// Wheel / lug / oil-filter specs (curated per make+model). Each cell renders "Not yet
+// verified" rather than a leaked null when the field is absent, so a partially filled
+// row still ships (postbuild P0-N forbids null/undefined reaching the HTML).
+const wheelSizesOf = v => v ? [...new Set(shownTireRows(v).map(t => t.wheel).filter(Boolean))].sort((a, b) => Number(a) - Number(b)).map(w => `${w}-in`).join(', ') : '';
+const boltOf = v => wheelSpecs(v)?.boltPattern || '';
+const lugOf = v => wheelSpecs(v)?.lugNutSize || '';
+const filterOf = v => wheelSpecs(v)?.oilFilterPart || '';
+const drainTorqueOf = v => wheelSpecs(v)?.oilDrainBoltTorque || '';
+// A curated figure that has not been human-signed-off yet is still shown (the reader
+// came for it) but carries a dagger so its verification status is visible on the page,
+// per the site rule that every number states whether it is signed. A signed figure
+// (verified:true) renders without the mark.
+const wsPending = v => wheelSpecs(v)?.verified === false;
+const anyUnverified = all.some(wsPending);
+const anyWheel = all.some(v => { const w = wheelSpecs(v); return w && (w.boltPattern || w.lugNutSize); });
+const anyFilter = all.some(v => { const w = wheelSpecs(v); return w && (w.oilFilterPart || w.oilDrainBoltTorque); });
 const checked = all.filter(v => (v.tires?.rows || []).length || hasVal(v.specs?.oilCapacity));
 const mainW = checked.flatMap(v => oilRows(v).filter(isMain).map(o => o.w).filter(x => x != null));
 const mainWo = checked.flatMap(v => oilRows(v).filter(isMain).map(o => o.wo).filter(x => x != null));
@@ -80,7 +97,7 @@ const span = `${years[0]}–${years[years.length - 1]}`;
 // Which years have a hybrid/diesel figure actually read, and which manuals still
 // state a gap. Used to say plainly that a hybrid number is absent instead of letting
 // a reader take the gasoline figure as if it covered both powertrains.
-const hybridYears = checked.filter(v => /hybrid|diesel/i.test(v.specs?.oilCapacity?.value || '')).map(v => v.year);
+const hybridYears = checked.filter(v => oilRows(v).some(o => isHybridOilLabel(o.label))).map(v => v.year);
 const gapNotes = checked.map(v => v.specs?.oilCapacity?.unverifiedNote).filter(n => n && /not (yet )?verified|not been checked|not checked yet/i.test(n));
 const gapText = gapNotes.length ? gapNotes.find(n => /hybrid|diesel/i.test(n))?.replace(/[\s.;]+$/, '.') ?? gapNotes[0].replace(/[\s.;]+$/, '.') : null;
 const oilSummary = mainW.length ? `${rng(mainW)} qt with filter (${mainName})` : (fams.length ? `${rng(fams[0].w)} qt (${fams[0].key})` : 'oil capacity');
@@ -131,9 +148,32 @@ const manualSrc = y => { const v = byYear(y); const id = v?.manual?.sourceId; re
   : !hybridYears.length && gapText && <p><b>Powertrains not covered here:</b> {gapText} The figures above are the gasoline engine only. A hybrid or diesel variant is never filled in from the gasoline number — that would read as verified when it is not.</p>}
 {viscOf(earliest) && viscOf(latest) && viscOf(earliest) !== viscOf(latest) && <p>Recommended viscosity moved as well: the {earliest.year} manual calls for {viscOf(earliest)}, the {latest.year} manual for {viscOf(latest)}. Use the grade printed for your year — where a manual allows a substitute it also says to go back to the recommended grade at the next oil change.</p>}
 
-<h2 class="section__title">Tire size &amp; pressure by year</h2>
+<h2 class="section__title">Oil type &amp; filter by year</h2>
+{anyFilter && <p>The oil capacity and grade for each model year sit in the table above; this one adds the oil filter and the sump drain-plug torque so an oil change is a single lookup. Filter part numbers are the OEM service number for that engine, not an aftermarket substitute, and the drain-plug torque is the manufacturer's figure. A blank cell means we have not read that figure for the year yet — it is never carried over from a neighbouring year.</p>}
+<div class="tbl-wrap"><div class="tbl-scroll" role="region" tabindex="0" aria-label="Oil type and filter by year"><table class="tbl tbl--wide"><thead><tr><th scope="col">Year</th><th scope="col">Oil spec</th><th scope="col">Filter model</th><th scope="col" class="num">With filter (qt)</th><th scope="col" class="num">Without filter (qt)</th><th scope="col" class="num">Drain bolt torque</th></tr></thead>
+<tbody>{years.map(y => { const v = byYear(y); return <tr>
+  <td class="strong nowrap">{v ? `${y} ${v0.model}` : y}</td>
+  <td>{viscOf(v) || <span class="nv">Not yet verified</span>}</td>
+  <td>{filterOf(v) ? <>{filterOf(v)}{wsPending(v) && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</> : <span class="nv">Not yet verified</span>}</td>
+  <td class="num">{cell(v, 'w') || '—'}</td>
+  <td class="num">{cell(v, 'wo') || '—'}</td>
+  <td class="num">{drainTorqueOf(v) ? <>{drainTorqueOf(v)}{wsPending(v) && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</> : <span class="nv">Not yet verified</span>}</td>
+</tr>; })}</tbody></table></div><div class="swipe">Swipe for more columns</div></div>
+{anyUnverified && <p class="ks__src">A † marks a figure still pending human verification against a manufacturer document; it is shown so the lookup is complete, not because it has passed sign-off.</p>}
+
+<h2 class="section__title">Tire Size &amp; Wheel Specs by Year</h2>
 <p>The {name} has been offered on {allSizes.join(', ')} across the years checked here, and the size that fits your car is set by the wheel package it left the factory with, not by the model year. Pressure is what varies most: cold inflation pressure across these years runs {rng(allPsi)} psi, and in most years the same nominal tire size carries different pressures on different wheel packages.</p>
 <p>Check the tire placard on the driver's door jamb — the manual lists every configuration and your car has one of them. Set pressures cold, before the car has been driven. The spare, where fitted, is inflated much higher than the road wheels; that is correct, do not bleed it down to match.</p>
+<div class="tbl-wrap"><div class="tbl-scroll" role="region" tabindex="0" aria-label="Tire size and wheel specs by year"><table class="tbl tbl--wide"><thead><tr><th scope="col">Year</th><th scope="col">Tire size</th><th scope="col">Wheel size</th><th scope="col">Bolt pattern</th><th scope="col">Lug nut size</th><th scope="col" class="num">Cold psi</th></tr></thead>
+<tbody>{years.map(y => { const v = byYear(y); return <tr>
+  <td class="strong nowrap">{v ? `${y} ${v0.model}` : y}</td>
+  <td>{sizes(v) || <span class="nv">Not yet verified</span>}</td>
+  <td>{wheelSizesOf(v) || '—'}</td>
+  <td>{boltOf(v) ? <>{boltOf(v)}{wsPending(v) && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</> : <span class="nv">Not yet verified</span>}</td>
+  <td>{lugOf(v) ? <>{lugOf(v)}{wsPending(v) && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</> : <span class="nv">Not yet verified</span>}</td>
+  <td class="num">{psiOf(v) || <span class="nv">Not yet verified</span>}</td>
+</tr>; })}</tbody></table></div><div class="swipe">Swipe for more columns</div></div>
+{anyWheel && <p class="ks__src">Bolt pattern and lug-nut figures come from the manufacturer's wheel specifications; wheel-nut torque is listed on each year page. Confirm against your wheel or owner's manual before relying on them.{anyUnverified && <> A † marks a figure still pending human verification against a manufacturer document.</>}</p>}
 
 <h2 class="section__title">Recalls by year</h2>
 <p>The recall count column is the number of NHTSA campaigns recorded against that model year, read from the NHTSA recalls database on {earliest.recallsFetched}. A campaign is not a prediction that your car is affected — coverage depends on build date, plant and options. Enter your own VIN at nhtsa.gov/recalls to see what is still open on your car; a recall stays open until the work is done, even after the car changes hands.</p>

@@ -100,7 +100,16 @@
     "type": "oem",
     "grade": "A",
     "retrieved": "2026-10-15",
-    "note": "Honda TechInfo official owner manual CR-V 2024 non-hybrid (A3A02424IOM) > Specifications. Hybrid manual A3D42424IOM not yet read | Signoff scope: non-hybrid only; hybrid fields display Not yet verified",
+    "note": "Honda TechInfo official owner manual CR-V 2024 non-hybrid (A3A02424IOM) > Specifications: Engine Oil Change 3.4 US qt (3.2 L), Change including filter 3.7 US qt (3.5 L); 0W-20.",
+    "archived": null
+  },
+  "manual-2024-honda-cr-v-hybrid": {
+    "name": "Honda owner's manual A3D42424IOM (2024 CR-V Hybrid)",
+    "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3D42424IOM/enu/details/131241047-16992.html",
+    "type": "oem",
+    "grade": "A",
+    "retrieved": "2026-12-03",
+    "note": "Honda TechInfo CR-V Hybrid 2024 (A3D42424IOM) > Specifications: Engine Oil Change 3.9 US qt (3.7 L), Change including filter 4.2 US qt (4.0 L); 0W-20.",
     "archived": null
   },
   "manual-2021-ford-f-150": {
@@ -449,6 +458,14 @@
     "grade": "A",
     "retrieved": "2026-10-26",
     "note": "PDF, 672 pp, publication 31TLA6510 (22 CR-V PET HCM ELP) - the petrol 1.5L turbo edition. Specifications, p. 649, gives oil capacity and viscosity and the 17/18/19-inch tire sizes with front and rear cold pressures. Saved to manuals/honda-2022-cr-v-OM.pdf."
+  },
+  "manual-2022-honda-cr-v-hybrid": {
+    "name": "Honda CR-V Hybrid Owner's Manual, 2022 (31TPG620)",
+    "url": "https://cdn.dealereprocess.org/cdn/servicemanuals/honda/2022-crvhybrid.pdf",
+    "type": "oem",
+    "grade": "A",
+    "retrieved": "2026-12-03",
+    "note": "Publication 31TPG620 / OM-16953 (22 CR-V HEV). Engine oil change including filter 4.0 US qt (3.8 L) on the oil-change procedure page; Specifications Engine Oil table p.669 lists Change 3.7 US qt (3.5 L) and Change including filter 4.0 US qt (3.8 L); 0W-20."
   },
   "manual-2009-toyota-camry": {
     "name": "Toyota Camry 2009 Owner's Manual (OEM PDF, 480 pp.)",

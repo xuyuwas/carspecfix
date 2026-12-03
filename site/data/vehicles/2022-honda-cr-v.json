@@ -1,10 +1,10 @@
 {
  "slug": "2022-honda-cr-v",
   "intro": [
-    "A 2022 Honda CR-V with the non-hybrid 1.5L turbo takes 3.7 US qt of oil with a filter change, or 3.4 qt without (manual ATLA2222OM, Specifications p.649). Honda publishes a separate owner's manual for the 2022 CR-V Hybrid, so the hybrid is not covered by the oil or tyre figures on this page.",
-    "Tire sizes and cold pressures are unchanged from 2020 and 2021: 235/65R17 (32/30 psi), 235/60R18 (33/30 psi) and 235/55R19 (33/33 psi).",
+    "A 2022 Honda CR-V with the non-hybrid 1.5L turbo takes 3.7 US qt of oil with a filter change, or 3.4 qt without (manual ATLA2222OM, Specifications p.649). The 2022 CR-V Hybrid is a different fill: 4.0 US qt with filter, or 3.7 qt without (hybrid manual 31TPG620, Specifications p.669) — do not use the 2024 Hybrid 4.2 qt figure on a 2022.",
+    "Tire sizes and cold pressures are unchanged from 2020 and 2021: 235/65R17 (32/30 psi), 235/60R18 (33/30 psi) and 235/55R19 (33/33 psi). Those tyre rows are still the gasoline fitments; the hybrid wheel table has not been copied across yet.",
     "NHTSA lists 3 campaigns for the 2022 CR-V (fetched 2026-10-15): the occupant-classification sensor (26V332000), the fuel pump (23V858000) and a certification-label campaign (23V524000).",
-    "What changed from 2021: the recall count drops from 4 to 3 and 21V900000 is replaced by 23V524000. Oil and tyre specifications are unchanged. The following generation starts on the 2023 page and is not part of the figures here."
+    "What changed from 2021: the recall count drops from 4 to 3 and 21V900000 is replaced by 23V524000. Gasoline oil and tyre specifications are unchanged. The following generation starts on the 2023 page and is not part of the figures here."
   ],
  "year": 2022,
  "make": "Honda",
@@ -14,24 +14,28 @@
  "powertrain": "ice",
  "vpicConfirmed": true,
  "manual": {
-  "sourceId": null,
+  "sourceId": "manual-2022-honda-cr-v",
   "yearConfirmed": true,
-  "note": "TODO: US 2022 CR-V (1.5T) manual not reached; a mirror snippet (4.0 qt incl. filter, 0W-20; 235/65R17 32/30, 235/60R18 35/32, 235/55R19 33/33) comes from the CR-V HEV book — NOT used for gas model | OIL A-grade: waiting on Marlowe Sheets download: https://techinfo.honda.com/ (2022 CR-V owner's manual; exact pub ID not confirmed; techinfo times out from box)"
+  "note": "Gas: ATLA2222OM / 31TLA6510 Specifications p.649 (3.7 with filter / 3.4 without). Hybrid: 31TPG620 Specifications p.669 (4.0 with filter / 3.7 without)."
  },
  "specs": {
   "oilCapacity": {
-   "value": "1.5L turbo (non-hybrid): 3.7 US qt (3.5 L) with filter; 3.4 US qt (3.2 L) without filter",
+   "value": "1.5L turbo (non-hybrid): 3.7 US qt (3.5 L) with filter, 3.4 US qt (3.2 L) without | 2.0L hybrid: 4.0 US qt (3.8 L) with filter, 3.7 US qt (3.5 L) without",
    "source": "manual-2022-honda-cr-v",
-   "page": "Specifications (p. 649)",
+   "page": "p.649 gasoline, p.669 hybrid",
    "sourceGrade": "A",
    "verified": true,
-   "appliesTo": "non-hybrid 1.5L turbo only",
-   "unverifiedNote": null
+   "appliesTo": "1.5L turbo gasoline and 2.0L hybrid",
+   "unverifiedNote": null,
+   "labelPages": {
+    "1.5L turbo": "p.649",
+    "Hybrid": "p.669"
+   }
   },
   "oilViscosity": {
    "value": "Honda Genuine Motor Oil 0W-20 or API Premium-grade 0W-20 detergent oil",
    "source": "manual-2022-honda-cr-v",
-   "page": "Specifications (p. 649)",
+   "page": "Specifications (p. 649 gas; p. 669 hybrid)",
    "sourceGrade": "A",
    "verified": true,
    "note": null
@@ -183,9 +187,12 @@
   "issues": []
  },
  "publishDate": "2026-10-15",
- "dataUpdated": "2026-10-26",
+ "dataUpdated": "2026-12-03",
  "signOff": {
   "by": "Marlowe Sheets",
   "date": "2026-10-26"
- }
+ },
+ "extraSourceIds": [
+  "manual-2022-honda-cr-v-hybrid"
+ ]
 }

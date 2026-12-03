@@ -2,6 +2,16 @@
   "_comment": "Real corrections, newest first. Every entry must name the pages, the date the fix shipped, and what changed vs what did not. This file is the only source for the corrections log on /sources/ and /changelog/ and for each page's 'last changed' date and the changelog's 'last updated'; do not hand-write a 'no corrections yet' claim anywhere.",
   "entries": [
     {
+      "date": "2026-12-03",
+      "kind": "Data and display",
+      "pages": [
+        "2022-honda-cr-v",
+        "2024-honda-cr-v"
+      ],
+      "what": "The CR-V year-comparison hub labelled gasoline rows that said “(non-hybrid)” as “Hybrid”, so 2022 and 2024 both appeared to put Hybrid oil capacity at 3.7 US qt. shortOilLabel now treats “non-hybrid” as gasoline. The year pages also gain the Honda manual figures that were missing: 2024 1.5T without-filter 3.4 US qt (was stated as not printed), 2024 Hybrid 4.2 / 3.9 US qt, and 2022 Hybrid 4.0 / 3.7 US qt from its own manual — not the 2024 Hybrid fill.",
+      "unchanged": "2022 and 2024 gasoline with-filter capacities (both 3.7 US qt) and every tire row already published for those years."
+    },
+    {
       "date": "2026-10-23",
       "kind": "Display",
       "pages": [

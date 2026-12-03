@@ -1,5 +1,10 @@
 {
  "slug": "2024-honda-cr-v",
+ "intro": [
+   "A 2024 Honda CR-V with the 1.5L turbo takes 3.7 US qt of oil with a filter change, or 3.4 qt without (gas manual A3A02424IOM, Specifications). The Hybrid is a different fill: 4.2 US qt with filter, or 3.9 qt without (hybrid manual A3D42424IOM, Specifications) — do not use the gasoline 3.7 qt figure on a Hybrid.",
+   "Tire sizes and cold pressures on this page are the non-hybrid fitments: 235/65R17 (33/32 psi) and 235/60R18 (35/32 psi). Hybrid wheel sizes are not covered yet.",
+   "NHTSA lists 2 campaigns for the 2024 CR-V (fetched 2026-10-15), including a tire date-code marking campaign (24V508000) and a steering gearbox campaign (24V744000)."
+ ],
  "year": 2024,
  "make": "Honda",
  "model": "CR-V",
@@ -10,21 +15,25 @@
  "manual": {
   "sourceId": "manual-2024-honda-cr-v",
   "yearConfirmed": true,
-  "note": "Honda TechInfo official owner manual CR-V 2024 non-hybrid (A3A02424IOM) > Specifications. Hybrid manual A3D42424IOM not yet read | Signoff scope: non-hybrid only; hybrid fields display Not yet verified"
+  "note": "Gas: Honda TechInfo A3A02424IOM Specifications (Change 3.4 US qt / Change including filter 3.7 US qt). Hybrid: A3D42424IOM Specifications (Change 3.9 US qt / Change including filter 4.2 US qt)."
  },
  "specs": {
   "oilCapacity": {
-   "value": "1.5L turbo (non-hybrid): 3.7 US qt (3.5 L) incl. filter",
+   "value": "1.5L turbo (non-hybrid): 3.7 US qt (3.5 L) with filter, 3.4 US qt (3.2 L) without | 2.0L hybrid: 4.2 US qt (4.0 L) with filter, 3.9 US qt (3.7 L) without",
    "source": "manual-2024-honda-cr-v",
-   "page": "Specifications",
+   "page": "Specifications (gas A3A02424IOM; hybrid A3D42424IOM)",
    "sourceGrade": "A",
    "verified": false,
-   "appliesTo": "non-hybrid 1.5L turbo only",
-   "unverifiedNote": "CR-V Hybrid oil capacity: not yet verified (hybrid manual not checked yet)",
-   "note": "some variants not yet sourced"
+   "appliesTo": "1.5L turbo gasoline and 2.0L hybrid",
+   "unverifiedNote": null,
+   "note": null,
+   "labelPages": {
+    "1.5L turbo": "gas Specs",
+    "Hybrid": "hybrid Specs"
+   }
   },
   "oilViscosity": {
-   "value": "0W-20 (1.5T)",
+   "value": "0W-20 (1.5T and Hybrid)",
    "source": "manual-2024-honda-cr-v",
    "page": "Specifications",
    "sourceGrade": "A",
@@ -180,14 +189,17 @@
   "issues": []
  },
  "publishDate": "2026-10-15",
- "dataUpdated": "2026-11-09",
+ "dataUpdated": "2026-12-03",
  "signOff": {
   "by": "Marlowe Sheets",
   "date": "2026-10-15"
  },
  "seo": {
-  "title": "2024 Honda CR-V Oil Capacity (1.5L) & Tire Sizes",
-  "description": "2024 Honda CR-V oil capacity: 3.7 US qt incl. filter for the 1.5L turbo; without-filter not stated. Tire sizes 235/65R17 & 235/60R18, 32-35 psi.",
-  "h1Tail": "CR-V oil capacity (1.5L) & tire sizes"
- }
+  "title": "2024 Honda CR-V Oil Capacity (1.5T & Hybrid)",
+  "description": "2024 Honda CR-V oil: 1.5T 3.7/3.4 US qt with/without filter; Hybrid 4.2/3.9 US qt. Tires 235/65R17 & 235/60R18, 32-35 psi.",
+  "h1Tail": "CR-V oil capacity (1.5T & Hybrid) & tire sizes"
+ },
+ "extraSourceIds": [
+  "manual-2024-honda-cr-v-hybrid"
+ ]
 }

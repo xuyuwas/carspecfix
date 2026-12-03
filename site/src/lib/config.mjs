@@ -79,8 +79,14 @@ export function configModel(v) {
       return (c.engineL ?? dispOf(c.option)) === e.disp && hybrid === e.hybrid;
     });
     // Oil pairing: displacement + hybrid flag, falling back to position only when
-    // both sides have exactly one candidate.
+    // both sides have exactly one candidate. A lone "Hybrid" row with no displacement
+    // still pairs to the hybrid EPA engine (Honda CR-V Hybrid manuals often omit litres
+    // in the capacity heading).
     let cands = oilMeta.filter(o => o.disp === e.disp && o.hybrid === e.hybrid);
+    if (!cands.length && e.hybrid) {
+      const hy = oilMeta.filter(o => o.hybrid && (o.disp == null || o.disp === e.disp));
+      if (hy.length === 1) cands = hy;
+    }
     if (!cands.length && oilMeta.length === 1 && engines.length === 1) cands = oilMeta.slice();
     const pick = o => ({ w: o.w, wo: o.wo, unverified: o.unverified, raw: o.raw, drive: o.drive, label: o.label });
     // One candidate -> a single figure for this engine. Several -> keep every one of

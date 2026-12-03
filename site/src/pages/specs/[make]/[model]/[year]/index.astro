@@ -10,6 +10,7 @@ import { fitTitle, usOnly } from '../../../../../lib/title.mjs';
 import { makeRefs, SEGMENT } from '../../../../../lib/refs.mjs';
 import { imageObject } from '../../../../../lib/images.mjs';
 import { parseOilCapacity } from '../../../../../lib/oil.mjs';
+import { wheelSpecs } from '../../../../../lib/wheels.mjs';
 import { configModel, configNarrows } from '../../../../../lib/config.mjs';
 import { AUTHOR } from '../../../../../lib/site.mjs';
 export function getStaticPaths() {
@@ -25,6 +26,12 @@ const hub = liveHubs().find(h => h.makeSlug === v.makeSlug && h.modelSlug === v.
 const siblings = liveVehicles.filter(x => x.modelSlug === v.modelSlug && x.makeSlug === v.makeSlug && x.slug !== v.slug).sort((a, b) => a.year - b.year);
 const related = liveIssues.filter(i => v.related?.issues?.includes(i.slug));       // R-L2: data-driven only
 const tires = shownTireRows(v);
+// Curated wheel / lug / oil-filter specs (not part of the manual tyre table the gate
+// checks). Rendered only when present; each missing field falls back to a placeholder.
+const ws = wheelSpecs(v) || {};
+const hasWheelSpecs = !!(ws.boltPattern || ws.lugNutSize);
+const hasOilFilterSpecs = !!(ws.oilFilterPart || ws.oilDrainBoltTorque);
+const wsPending = ws.verified === false;
 // Some OEMs (GM, Ford) print no psi figure in the manual at all — it lives on the
 // Tire and Loading Information label. That case is cited, not guessed.
 const placard = placardNote(v);
@@ -296,9 +303,10 @@ const tireSizeSentence = tireSizeList.length
 {tires.length > 0 && <section id="tires" data-copy-scope>
   <div class="section__head"><div><h2 class="section__title">{v.year} {v.make} {v.model} tire size &amp; wheel specs</h2><p class="section__kicker">One row per wheel / configuration, as worded in the owner's manual.{v.tires?.note ? ` ${v.tires.note}` : ''}{psiAllMissing && placard ? ` ${v.make} prints no psi table: cold pressures are on the Tire and Loading Information label (manual ${placard.page}).` : ' Check the tire placard on your driver\'s door jamb for your exact trim.'}</p></div><Tools /></div>
   {tireSizeSentence && <p>{tireSizeSentence}</p>}
-  <div class="tbl-wrap"><div class="tbl-scroll" role="region" tabindex="0" aria-label="Tire table"><table class="tbl tbl--wide"><thead><tr><th scope="col">Wheel</th><th scope="col">Trim / config</th><th scope="col">Tire size</th><th scope="col" class="num">Front psi</th><th scope="col" class="num">Rear psi</th><th scope="col">Source</th></tr></thead>
-  <tbody>{tires.map(t => <tr><td class="nowrap strong">{t.wheel ? `${t.wheel}-in` : '—'}</td><td>{t.config ?? 'All'}</td><td class="big">{t.tireSize ?? <span class="nv">Not yet verified</span>}</td><td class="num">{t.frontPsi ?? (placard ? <span class="pg">see label</span> : <span class="nv">Not yet verified</span>)}</td><td class="num">{t.rearPsi ?? (placard ? <span class="pg">see label</span> : <span class="nv">Not yet verified</span>)}</td><td class="pg">{t.page ? <span class="pref">{pgShow(t.page)}</span> : '—'}</td></tr>)}</tbody></table></div>
+  <div class="tbl-wrap"><div class="tbl-scroll" role="region" tabindex="0" aria-label="Tire table"><table class="tbl tbl--wide"><thead><tr><th scope="col">Wheel</th><th scope="col">Trim / config</th><th scope="col">Tire size</th><th scope="col" class="num">Front psi</th><th scope="col" class="num">Rear psi</th>{hasWheelSpecs && <><th scope="col">Bolt pattern</th><th scope="col">Lug nut</th></>}<th scope="col">Source</th></tr></thead>
+  <tbody>{tires.map(t => <tr><td class="nowrap strong">{t.wheel ? `${t.wheel}-in` : '—'}</td><td>{t.config ?? 'All'}</td><td class="big">{t.tireSize ?? <span class="nv">Not yet verified</span>}</td><td class="num">{t.frontPsi ?? (placard ? <span class="pg">see label</span> : <span class="nv">Not yet verified</span>)}</td><td class="num">{t.rearPsi ?? (placard ? <span class="pg">see label</span> : <span class="nv">Not yet verified</span>)}</td>{hasWheelSpecs && <><td class="nowrap">{ws.boltPattern ?? '—'}{wsPending && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</td><td class="nowrap">{ws.lugNutSize ?? '—'}{wsPending && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}</td></>}<td class="pg">{t.page ? <span class="pref">{pgShow(t.page)}</span> : '—'}</td></tr>)}</tbody></table></div>
   <div class="swipe">Swipe for more columns</div></div>
+{hasWheelSpecs && <p class="ks__src">Wheel nut torque for this model year: {ws.wheelNutTorque}{wsPending && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}. Torque in a star pattern when cold, and re-check after the first 50–80 km.{wsPending && ' The † figures are pending verification against the manufacturer document.'}</p>}
 </section>}
 {oilLines.length > 0 && <section id="oil" data-copy-scope>
   <div class="section__head"><div><h2 class="section__title">Engine oil capacity by engine</h2><p class="section__kicker">One row per engine, with-filter and without-filter amounts in separate columns.</p></div><Tools /></div>
@@ -307,6 +315,7 @@ const tireSizeSentence = tireSizeList.length
   <div class="swipe">Swipe for more columns</div></div>
   <p class="ks__src">A condition the manual does not print is left unstated here — it is never filled in from the other column, another engine or another model year. Source [{oilRef}]{s.oilCapacity.page && <> · manual <span class="pref">{s.oilCapacity.page}</span></>}. As printed in the manual: {oilLines.join(' · ')}.</p>
   <div class="kv"><div class="kv__row"><div class="kv__k">Oil viscosity</div><div class="kv__v">{A(s.oilViscosity) ? <><span class="kv__fig">{noRefs(s.oilViscosity.value)}<sup class="ref"><a href={`#ref-${srcRef(s.oilViscosity.source)}`}>[{srcRef(s.oilViscosity.source)}]</a></sup></span><span class="kv__src">Source [{srcRef(s.oilViscosity.source)}]{s.oilViscosity.page && <> · manual <span class="pref">{s.oilViscosity.page}</span></>}</span></> : <span class="nv">Not yet verified — check your owner's manual</span>}</div></div></div>
+{hasOilFilterSpecs && <p class="ks__src" style="margin-top:8px">Oil filter (OEM part): {ws.oilFilterPart || <span class="nv">Not yet verified</span>}{ws.oilFilterPart && wsPending && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}. Oil drain-plug torque: {ws.oilDrainBoltTorque || <span class="nv">Not yet verified</span>}{ws.oilDrainBoltTorque && wsPending && <sup class="pref" title="Tentative — pending verification against a manufacturer document">†</sup>}.</p>}
 </section>}
 {other.length > 0 && <section id="parts" data-copy-scope>
   <div class="section__head"><div><h2 class="section__title">Parts &amp; capacities</h2></div><Tools /></div>
@@ -323,6 +332,7 @@ const tireSizeSentence = tireSizeList.length
 <Feedback path={path} />
 <section id="sources"><div class="section__head"><div><h2 class="section__title">Sources</h2></div></div>
 {(v.extraManuals || []).filter(u => !refs.some(x => x.url === u)).forEach(u => ref(u, `Toyota owner's manual ${(u.match(/(OM\w+)\.pdf/) || [])[1] || ''} (${v.year} ${v.model}, other production period; oil & tire tables identical for shared configurations)`, u))}
+{(v.extraSourceIds || []).forEach(id => { if (sources[id]) srcRef(id); })}
 {pgDocs.forEach(d => ref('pgdoc:' + d, d, null))}
 <ol class="refs">{refs.map((r, i) => <li id={`ref-${i + 1}`}>{r.url ? <a href={r.url} rel="nofollow noopener">{r.label}</a> : r.label}</li>)}</ol>
 <p class="ks__src">How we collect and check data: <a href="/sources/">Data sources</a>.</p></section>

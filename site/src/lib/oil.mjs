@@ -3,10 +3,16 @@ import { usOnly } from './title.mjs';
 
 const noRefs = t => String(t || '').replace(/\s*\[[A-Z0-9]{6,}[^\]]*\]/g, '').trim();
 
+/** True when the label names a hybrid/diesel powertrain, not a "non-hybrid" exclusion. */
+export function isHybridOilLabel(label) {
+  return /hybrid|diesel|prime|plug-in|\bphev\b/i.test(label || '') && !/non-?hybrid/i.test(label || '');
+}
+
 /** Short display label for an engine/variant name. */
 export function shortOilLabel(label) {
   if (!label) return null;
-  if (/hybrid/i.test(label)) return 'Hybrid';
+  // "non-hybrid" contains "hybrid" — treat it as gasoline, never as Hybrid.
+  if (isHybridOilLabel(label)) return 'Hybrid';
   if (/hatchback/i.test(label)) return 'Hatchback';
   const v = label.match(/\b(V[68])\b/i);
   if (v) return v[1].toUpperCase();

@@ -24,7 +24,7 @@ export function pageChanged(o) {
   const cd = (correctionsData.entries || []).filter(e => (e.pages || []).includes(o.slug)).map(e => e.date).sort().at(-1);
   return [o.dataUpdated, cd].filter(Boolean).sort().at(-1) || o.dataUpdated;
 }
-export const HUB_MODELS = [['toyota', 'rav4'], ['ford', 'f-150'], ['toyota', 'camry'], ['honda', 'cr-v']];
+export const HUB_MODELS = [['toyota', 'rav4'], ['ford', 'f-150'], ['toyota', 'camry'], ['honda', 'cr-v'], ['honda', 'civic'], ['toyota', 'tacoma']];
 
 export const hasVal = f => !!f && f.value != null && f.value !== '' && !/todo/i.test(String(f.value));
 const manualGrade = f => hasVal(f) && f.sourceGrade === 'A' && !!f.source;

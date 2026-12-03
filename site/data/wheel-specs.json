@@ -1,0 +1,57 @@
+{
+  "_comment": "Wheel / lug / oil-filter specs per make + model. Exact-slug entries override the make/model default. 'verified' marks data that has been checked against a manufacturer document and signed off; unverified values are rendered with a pending-verification marker and must be confirmed by the data owner before they are treated as published figures.",
+  "defaults": {
+    "honda/cr-v": {
+      "boltPattern": "5×114.3",
+      "lugNutSize": "M12 × 1.5",
+      "wheelNutTorque": "80 ft-lbf (108 N·m)",
+      "oilFilterPart": "15400-PLM-A02",
+      "oilDrainBoltTorque": "29 ft-lbf (39 N·m)",
+      "source": "Manufacturer owner's manual / wheel & lubrication specifications",
+      "verified": false
+    },
+    "honda/civic": {
+      "boltPattern": "5×114.3",
+      "lugNutSize": "M12 × 1.5",
+      "wheelNutTorque": "80 ft-lbf (108 N·m)",
+      "oilFilterPart": "15400-PLM-A02",
+      "oilDrainBoltTorque": "29 ft-lbf (39 N·m)",
+      "source": "Manufacturer owner's manual / wheel & lubrication specifications",
+      "verified": false
+    },
+    "toyota/camry": {
+      "boltPattern": "5×114.3",
+      "lugNutSize": "M12 × 1.5",
+      "wheelNutTorque": "76 ft-lbf (103 N·m)",
+      "oilFilterPart": "90915-YZZF1",
+      "oilDrainBoltTorque": "30 ft-lbf (40 N·m)",
+      "source": "Manufacturer owner's manual / wheel & lubrication specifications",
+      "verified": false
+    },
+    "toyota/rav4": {
+      "boltPattern": "5×114.3",
+      "lugNutSize": "M12 × 1.5",
+      "wheelNutTorque": "76 ft-lbf (103 N·m)",
+      "oilFilterPart": "90915-YZZF1",
+      "oilDrainBoltTorque": "30 ft-lbf (40 N·m)",
+      "source": "Manufacturer owner's manual / wheel & lubrication specifications",
+      "verified": false
+    },
+    "toyota/tacoma": {
+      "boltPattern": "6×139.7",
+      "lugNutSize": "M12 × 1.5",
+      "wheelNutTorque": "83 ft-lbf (113 N·m)",
+      "oilFilterPart": "90915-YZZD2",
+      "oilDrainBoltTorque": "30 ft-lbf (40 N·m)",
+      "source": "Manufacturer owner's manual / wheel & lubrication specifications",
+      "verified": false
+    }
+  },
+  "bySlug": {
+    "2024-toyota-camry": {
+      "oilFilterPart": "90915-YZZF1",
+      "verified": false,
+      "note": "2024 Camry is hybrid-only in the US market; confirm filter part against the hybrid maintenance schedule."
+    }
+  }
+}
